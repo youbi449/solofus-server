@@ -1,0 +1,91 @@
+using Stump.DofusProtocol.Enums;
+using Stump.Server.WorldServer.Database.World;
+using Stump.Server.WorldServer.Game.Actors.Fight;
+using Stump.Server.WorldServer.Game.Effects.Instances;
+using Stump.Server.WorldServer.Game.Fights.Buffs;
+using Stump.Server.WorldServer.Game.Spells.Casts;
+
+namespace Stump.Server.WorldServer.Game.Effects.Handlers.Spells.Debuffs
+{
+    [EffectHandler(EffectsEnum.Effect_DispelMagicEffects)]
+    public class DispelMagicEffects : SpellEffectHandler
+    {
+        public DispelMagicEffects(EffectDice effect, FightActor caster, SpellCastHandler castHandler, Cell targetedCell, bool critical)
+            : base(effect, caster, castHandler, targetedCell, critical)
+        {
+        }
+
+        protected override bool InternalApply()
+        {
+            foreach (var actor in GetAffectedActors())
+            {
+                if (Duration != 0)
+                {
+                    AddTriggerBuff(actor, OnBuffTriggered);
+                }
+                else
+                {
+                    // A normal dispel only removes effects explicitly marked
+                    // DISPELLABLE.  Death-only trigger buffs (notably 2.73
+                    // "DIS" reactions) must survive long enough to observe
+                    // OnDispelled and execute their reaction spell.
+                    actor.RemoveAndDispellAllBuffs(FightDispellableEnum.DISPELLABLE);
+                }
+            }
+
+            return true;
+        }
+
+        static void OnBuffTriggered(TriggerBuff buff, FightActor triggerer, BuffTriggerType trigger, object token)
+        {
+            buff.Target.RemoveAndDispellAllBuffs(FightDispellableEnum.DISPELLABLE);
+        }
+    }
+
+    [EffectHandler(EffectsEnum.Effect_RemoveSpellEffects)]
+    public class RemoveSpellEffects : SpellEffectHandler
+    {
+        public RemoveSpellEffects(EffectDice effect, FightActor caster, SpellCastHandler castHandler, Cell targetedCell, bool critical)
+            : base(effect, caster, castHandler, targetedCell, critical)
+        {
+            if (Spell.Id != Dice.Value)
+                base.Priority = 9999;
+            else
+                base.Priority = 0;
+        }
+
+        protected override bool InternalApply()
+        {
+            var effect = Effect as EffectDice;
+            effect.DiceNum = effect.Value;
+            foreach (var actor in GetAffectedActors())
+            {
+                if (Duration != 0 || Delay != 0)
+                {
+                    AddTriggerBuff(actor, OnBuffTriggered);
+                }
+                else
+                {
+                    var integerEffect = GenerateEffect();
+
+                    if (integerEffect == null)
+                        return false;
+
+                    actor.RemoveSpellBuffs(integerEffect.Value);
+                }
+            }
+
+            return true;
+        }
+
+        void OnBuffTriggered(TriggerBuff buff, FightActor triggerer, BuffTriggerType trigger, object token)
+        {
+            var integerEffect = GenerateEffect();
+
+            if (integerEffect == null)
+                return;
+
+            buff.Target.RemoveSpellBuffs(integerEffect.Value);
+        }
+    }
+}

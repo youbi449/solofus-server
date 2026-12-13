@@ -1,0 +1,87 @@
+<WorldPopulate>
+  <!--
+    POPULATION AI v2 — Ghost LOD
+    ============================
+    Ghost occupants keep the world populated off-map. Live actors exist only on
+    maps currently observed by a real player.
+  -->
+
+  <Enabled>true</Enabled>
+
+  <!-- Bootstrap ghost occupants across the world at startup (no live actors). -->
+  <SpawnEverywhereOnServerStart>true</SpawnEverywhereOnServerStart>
+
+  <ProgressiveSpawnBatchSize>1</ProgressiveSpawnBatchSize>
+  <ProgressiveSpawnIntervalMs>750</ProgressiveSpawnIntervalMs>
+
+  <!-- Despawn subareas after players leave (grace below). -->
+  <KeepPopulationAliveWithoutPlayers>false</KeepPopulationAliveWithoutPlayers>
+  <MaxDynamicPopulationPerSubArea>40</MaxDynamicPopulationPerSubArea>
+  <InactiveSubAreaDespawnDelaySeconds>90</InactiveSubAreaDespawnDelaySeconds>
+  <MaxDynamicPopulationGlobal>350</MaxDynamicPopulationGlobal>
+  <MaxLivePopulationGlobal>120</MaxLivePopulationGlobal>
+  <MaxGhostPopulationGlobal>8000</MaxGhostPopulationGlobal>
+  <GhostMovementBudgetPerTick>80</GhostMovementBudgetPerTick>
+
+  <DefaultMinDensity>0.3</DefaultMinDensity>
+  <DefaultMaxDensity>0.8</DefaultMaxDensity>
+
+  <MaxPerSingleMap>3</MaxPerSingleMap>
+  <DynamicPopulationTargetPerMap>3</DynamicPopulationTargetPerMap>
+
+  <PopulationGuildName>Aventuriers</PopulationGuildName>
+  <PopulationGuildChancePercent>40</PopulationGuildChancePercent>
+
+  <MinLevel>1</MinLevel>
+  <MaxLevel>200</MaxLevel>
+
+  <MinMoveDelaySeconds>60</MinMoveDelaySeconds>
+  <MaxMoveDelaySeconds>180</MaxMoveDelaySeconds>
+  <MapReturnCooldownSeconds>60</MapReturnCooldownSeconds>
+  <MovementTickIntervalMs>5000</MovementTickIntervalMs>
+
+  <PopulationLoadGuardEnabled>true</PopulationLoadGuardEnabled>
+  <PopulationLoadPauseThresholdPercent>85</PopulationLoadPauseThresholdPercent>
+  <PopulationLoadResumeThresholdPercent>70</PopulationLoadResumeThresholdPercent>
+
+  <MapChangeChancePercent>25</MapChangeChancePercent>
+
+  <IdleProfilePercent>60</IdleProfilePercent>
+  <TravellerProfilePercent>40</TravellerProfilePercent>
+
+  <GathererProfilePercent>0</GathererProfilePercent>
+  <EnableGatherActivity>false</EnableGatherActivity>
+  <GatherRetryDelaySeconds>10</GatherRetryDelaySeconds>
+
+  <EnableAmbientPopulationFights>false</EnableAmbientPopulationFights>
+  <AmbientFightChancePercent>8</AmbientFightChancePercent>
+  <AmbientFightMinDelaySeconds>45</AmbientFightMinDelaySeconds>
+  <AmbientFightMaxDelaySeconds>120</AmbientFightMaxDelaySeconds>
+  <MaxAmbientFightsPerMap>1</MaxAmbientFightsPerMap>
+  <MaxAmbientFightsPerSubArea>2</MaxAmbientFightsPerSubArea>
+  <AmbientFightNoReward>true</AmbientFightNoReward>
+
+  <EnablePopulationPvmFights>false</EnablePopulationPvmFights>
+  <PopulationPvmFightChancePercent>25</PopulationPvmFightChancePercent>
+  <PopulationPvmMinDelaySeconds>120</PopulationPvmMinDelaySeconds>
+  <PopulationPvmMaxDelaySeconds>240</PopulationPvmMaxDelaySeconds>
+  <PopulationPvmPlacementSeconds>8</PopulationPvmPlacementSeconds>
+  <MaxPopulationPvmFightsGlobal>3</MaxPopulationPvmFightsGlobal>
+  <MaxPopulationPvmFightsPerMap>1</MaxPopulationPvmFightsPerMap>
+  <MaxPopulationPvmFightsPerSubArea>1</MaxPopulationPvmFightsPerSubArea>
+  <MaxPopulationPvmMonsterGroupSize>3</MaxPopulationPvmMonsterGroupSize>
+  <MaxPopulationPvmLevelDelta>15</MaxPopulationPvmLevelDelta>
+  <PopulationPvmMaxDurationSeconds>180</PopulationPvmMaxDurationSeconds>
+  <PopulationPvmPlayerAvoidDistanceCells>8</PopulationPvmPlayerAvoidDistanceCells>
+
+  <SubAreaProfiles>
+    <SubAreaProfile subAreaId="10"  minDensity="2.0" maxDensity="3.5" />
+    <SubAreaProfile subAreaId="29"  minDensity="1.0" maxDensity="2.0" />
+    <SubAreaProfile subAreaId="180" minDensity="0.1" maxDensity="0.3" />
+    <SubAreaProfile subAreaId="170" minDensity="0.1" maxDensity="0.3" />
+  </SubAreaProfiles>
+
+  <ExcludedMapIds></ExcludedMapIds>
+  <ExcludedSubAreaIds></ExcludedSubAreaIds>
+
+</WorldPopulate>

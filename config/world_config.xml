@@ -1,0 +1,502 @@
+<Configuration>
+  <Stump>
+    <Server>
+      <BaseServer>
+        <ServerBase>
+          <!--Editable as Running : False-->
+          <Variable name="IOTaskInterval" serialized="false">50</Variable>
+          <!--Editable as Running : False-->
+          <Variable name="ScheduledAutomaticShutdown" serialized="false">True</Variable>
+          <!--Editable as Running : False-->
+          <Variable name="AutomaticShutdownTimer" serialized="false">360</Variable>
+          <!--Editable as Running : False-->
+          <Variable name="CommandsInfoFilePath" serialized="false">./commands.xml</Variable>
+          <!--Editable as Running : True-->
+          <Variable name="IsExceptionLoggerEnabled" serialized="false">False</Variable>
+          <!--Editable as Running : False-->
+          <Variable name="ExceptionLoggerDSN" serialized="false" />
+          <!--Editable as Running : True-->
+          <Variable name="DiscordOpsWebhookUrl" serialized="false" />
+        </ServerBase>
+        <ConsoleBase>
+          <!--Editable as Running : True-->
+          <Variable name="AskWaiterInterval" serialized="false">20</Variable>
+        </ConsoleBase>
+        <Settings>
+          <!--Editable as Running : False-->
+          <Variable name="EnableBenchmarking" serialized="false">False</Variable>
+          <!--Editable as Running : False-->
+          <Variable name="InactivityDisconnectionTime" serialized="true">
+            <int>900</int>
+          </Variable>
+          <!--Editable as Running : False-->
+          <Variable name="Language" serialized="true">
+            <Languages>English</Languages>
+          </Variable>
+        </Settings>
+        <Logging>
+          <Looger>
+            <!--Editable as Running : True-->
+            <Variable name="IsLogEnable" serialized="false">True</Variable>
+          </Looger>
+          <MongoLogger>
+            <!--Editable as Running : True-->
+            <Variable name="IsMongoLoggerEnabled" serialized="false">False</Variable>
+            <!--Editable as Running : True-->
+            <Variable name="MongoDBConfiguration" serialized="true">
+              <DatabaseConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+                <User>root</User>
+                <Password />
+                <DbName>alphax_logs</DbName>
+                <Host>localhost</Host>
+                <Port>3306</Port>
+              </DatabaseConfiguration>
+            </Variable>
+          </MongoLogger>
+        </Logging>
+      </BaseServer>
+      <WorldServer>
+        <WorldServer>
+          <!--Editable as Running : False-->
+          <Variable name="Host" serialized="false">127.0.0.1</Variable>
+          <!--Editable as Running : False-->
+          <Variable name="Port" serialized="false">3467</Variable>
+          <!--Editable as Running : True-->
+          <Variable name="ServerInformation" serialized="true">
+            <WorldServerData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+              <Id>1</Id>
+              <Address>localhost</Address>
+              <Port>3467</Port>
+              <Name>Solofus</Name>
+              <Capacity>2000</Capacity>
+              <RequiredRole>Player</RequiredRole>
+              <RequireSubscription>false</RequireSubscription>
+            </WorldServerData>
+          </Variable>
+          <!--Editable as Running : False-->
+          <Variable name="DatabaseConfiguration" serialized="true">
+            <DatabaseConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+              <User>root</User>
+              <Password />
+              <DbName>stump_world</DbName>
+              <Host>localhost</Host>
+              <Port>3306</Port>
+              <ProviderName>MySql.Data.MySqlClient</ProviderName>
+            </DatabaseConfiguration>
+          </Variable>
+          <!--Editable as Running : True-->
+          <Variable name="AutoSaveInterval" serialized="false">1800</Variable>
+          <!--Editable as Running : True-->
+          <Variable name="SaveMessage" serialized="false">False</Variable>
+        </WorldServer>
+        <Rates>
+        </Rates>
+        <Settings>
+          <!--Editable as Running : True-->
+          <Variable name="MOTD" serialized="false">Bienvenue sur &lt;b&gt;Solofus&lt;/b&gt; ! Amusez-vous bien !</Variable>
+          <!--Editable as Running : True-->
+          <Variable name="HtmlMOTDColor" serialized="false">OrangeRed</Variable>
+          <!--Editable as Running : True-->
+          <Variable name="AdventurerPlannerBudgetMilliseconds" serialized="false">5000</Variable>
+        </Settings>
+      </WorldServer>
+      <BaseServer>
+        <Benchmark>
+          <BenchmarkManager>
+            <!--Editable as Running : True-->
+            <Variable name="Enable" serialized="false">False</Variable>
+            <!--Editable as Running : True-->
+            <Variable name="BenchmarkingType" serialized="true">
+              <BenchmarkingType>Complete</BenchmarkingType>
+            </Variable>
+            <!--Editable as Running : True-->
+            <Variable name="EntriesLimit" serialized="false">1000000</Variable>
+          </BenchmarkManager>
+        </Benchmark>
+        <Commands>
+          <CommandBase>
+            <!--Editable as Running : False-->
+            <Variable name="IgnoreCommandCase" serialized="false">True</Variable>
+          </CommandBase>
+        </Commands>
+        <Network>
+          <BaseClient>
+            <!--Editable as Running : True-->
+            <Variable name="LogPackets" serialized="false">False</Variable>
+            <!--Editable as Running : True-->
+            <Variable name="MessagesEntriesLimit" serialized="false">20</Variable>
+            <!--Editable as Running : True-->
+            <Variable name="FloodCheck" serialized="false">True</Variable>
+            <!--Editable as Running : True-->
+            <Variable name="FloodMinTime" serialized="false">3</Variable>
+            <!--Editable as Running : True-->
+            <Variable name="MessagesWhitelist" serialized="true">
+              <ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+                <string>GameActionAcknowledgementMessage</string>
+                <string>GameFightTurnReadyMessage</string>
+                <string>BasicPingMessage</string>
+                <string>FriendsGetListMessage</string>
+                <string>AcquaintancesGetListMessage</string>
+                <string>IgnoredGetListMessage</string>
+                <string>SpouseGetInformationsMessage</string>
+                <string>SequenceNumberMessage</string>
+                <string>ClientKeyMessage</string>
+                <string>GameContextCreateRequestMessage</string>
+                <string>QuestListRequestMessage</string>
+                <string>ChannelEnablingMessage</string>
+                <string>ObjectAveragePricesGetMessage</string>
+                <string>MapInformationsRequestMessage</string>
+                <string>HaapiApiKeyRequestMessage</string>
+                <string>CharacterNameSuggestionRequestMessage</string>
+                <string>CharacterCreationRequestMessage</string>
+                <string>CharacterSelectionMessage</string>
+              </ArrayOfString>
+            </Variable>
+          </BaseClient>
+          <ClientManager>
+            <!--Editable as Running : False-->
+            <Variable name="MaxConcurrentConnections" serialized="false">2000</Variable>
+            <!--Editable as Running : False-->
+            <Variable name="MaxPendingConnections" serialized="false">100</Variable>
+            <!--Editable as Running : False-->
+            <Variable name="MaxIPConnexions" serialized="true">
+              <int>10</int>
+            </Variable>
+            <!--Editable as Running : False-->
+            <Variable name="BufferSize" serialized="false">8192</Variable>
+          </ClientManager>
+          <VersionExtension>
+            <!--Editable as Running : True-->
+            <Variable name="Severity" serialized="true">
+              <VersionCheckingSeverity>Light</VersionCheckingSeverity>
+            </Variable>
+            <!--Editable as Running : True-->
+            <Variable name="ExpectedVersion" serialized="true">
+              <Version xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+                <Major>2</Major>
+                <Minor>73</Minor>
+                <Code>3</Code>
+                <Build>14</Build>
+                <BuildType>0</BuildType>
+              </Version>
+            </Variable>
+            <!--Editable as Running : True-->
+            <Variable name="ActualProtocol" serialized="false">1923</Variable>
+            <!--Editable as Running : True-->
+            <Variable name="ProtocolRequired" serialized="false">1923</Variable>
+          </VersionExtension>
+        </Network>
+        <Plugins>
+          <PluginManager>
+            <!--Editable as Running : True-->
+            <Variable name="PluginsPath" serialized="true">
+              <ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+                <string>./plugins/</string>
+              </ArrayOfString>
+            </Variable>
+          </PluginManager>
+        </Plugins>
+      </BaseServer>
+      <WorldServer>
+        <AI>
+          <Fights>
+            <Brain>
+              <Brain>
+                <!--Editable as Running : True-->
+                <Variable name="DebugMode" serialized="false">False</Variable>
+              </Brain>
+            </Brain>
+          </Fights>
+          <Adventurers>
+            <AdventurerAISettings>
+              <!--Editable as Running : True-->
+              <Variable name="EnableDecisionLogging" serialized="false">True</Variable>
+              <!--Editable as Running : True-->
+              <Variable name="DecisionLogDirectory" serialized="false">AIDecisionLogs</Variable>
+              <!--Editable as Running : True-->
+              <Variable name="EnablePrepPlacement" serialized="false">True</Variable>
+            </AdventurerAISettings>
+          </Adventurers>
+        </AI>
+        <Commands>
+          <Commands>
+            <AnnounceCommand>
+              <!--Editable as Running : True-->
+              <Variable name="AnnounceColor" serialized="false">Red</Variable>
+            </AnnounceCommand>
+            <ItemListCommand>
+              <!--Editable as Running : False-->
+              <Variable name="LimitItemList" serialized="false">50</Variable>
+            </ItemListCommand>
+            <WhoCommand>
+              <!--Editable as Running : False-->
+              <Variable name="DisplayedElementsLimit" serialized="false">50</Variable>
+            </WhoCommand>
+            <Players>
+              <CanalAll>
+                <!--Editable as Running : True-->
+                <Variable name="player" serialized="false">Yellow</Variable>
+              </CanalAll>
+            </Players>
+          </Commands>
+          <Trigger>
+            <TriggerChat>
+              <!--Editable as Running : True-->
+              <Variable name="HtmlErrorColor" serialized="false">Red</Variable>
+            </TriggerChat>
+          </Trigger>
+        </Commands>
+        <Core>
+          <IO>
+            <WorldConsole>
+              <!--Editable as Running : False-->
+              <Variable name="CommandPreffix" serialized="false" />
+            </WorldConsole>
+          </IO>
+          <IPC>
+            <IPCAccessor>
+              <!--Editable as Running : True-->
+              <Variable name="DefaultRequestTimeout" serialized="false">60</Variable>
+              <!--Editable as Running : True-->
+              <Variable name="TaskPoolInterval" serialized="false">150</Variable>
+              <!--Editable as Running : True-->
+              <Variable name="UpdateInterval" serialized="false">10000</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="BufferSize" serialized="false">8192</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="RemoteHost" serialized="false">localhost</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="RemotePort" serialized="false">9100</Variable>
+            </IPCAccessor>
+          </IPC>
+        </Core>
+        <Game>
+          <Accounts>
+            <AccountManager>
+              <!--Editable as Running : True-->
+              <Variable name="AccountBlockMaxDelay" serialized="false">20</Variable>
+            </AccountManager>
+          </Accounts>
+          <Actors>
+            <Fight>
+              <SummonedBomb>
+              </SummonedBomb>
+            </Fight>
+            <RolePlay>
+              <Characters>
+                <Character>
+                </Character>
+                <CharacterManager>
+                </CharacterManager>
+                <PrestigeManager>
+                </PrestigeManager>
+              </Characters>
+              <Monsters>
+                <MonsterGroup>
+                </MonsterGroup>
+              </Monsters>
+              <Mounts>
+                <Mount>
+                </Mount>
+                <MountManager>
+                </MountManager>
+              </Mounts>
+              <TaxCollectors>
+                <TaxCollectorNpc>
+                </TaxCollectorNpc>
+              </TaxCollectors>
+            </RolePlay>
+            <Stats>
+              <StatsFields>
+              </StatsFields>
+            </Stats>
+          </Actors>
+          <Arena>
+            <ArenaManager>
+              <!--Editable as Running : False-->
+              <Variable name="ArenaUpdateInterval" serialized="false">100</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="ArenaMatchmakingInterval" serialized="false">30</Variable>
+            </ArenaManager>
+            <ArenaParty>
+            </ArenaParty>
+            <ArenaPopup>
+            </ArenaPopup>
+            <ArenaQueueMember>
+            </ArenaQueueMember>
+            <VersusManager>
+              <!--Editable as Running : False-->
+              <Variable name="ArenaUpdateInterval" serialized="false">100</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="ArenaMatchmakingInterval" serialized="false">10</Variable>
+            </VersusManager>
+          </Arena>
+          <Breeds>
+            <BreedManager>
+            </BreedManager>
+          </Breeds>
+          <Effects>
+            <Handlers>
+              <Usables>
+                <StatBonus>
+                </StatBonus>
+              </Usables>
+            </Handlers>
+          </Effects>
+          <Exchanges>
+            <Craft>
+              <Runes>
+                <RuneManager>
+                </RuneManager>
+              </Runes>
+            </Craft>
+          </Exchanges>
+          <Fights>
+            <FightConfiguration>
+            </FightConfiguration>
+            <FightPvT>
+            </FightPvT>
+            <ReadyChecker>
+              <!--Editable as Running : True-->
+              <Variable name="CheckTimeout" serialized="false">5000</Variable>
+            </ReadyChecker>
+            <History>
+              <MovementHistory>
+                <!--Editable as Running : False-->
+                <Variable name="HistoryEntriesLimit" serialized="false">60</Variable>
+              </MovementHistory>
+              <SpellHistory>
+                <!--Editable as Running : False-->
+                <Variable name="HistoryEntriesLimit" serialized="false">60</Variable>
+              </SpellHistory>
+            </History>
+          </Fights>
+          <Guilds>
+            <Guild>
+            </Guild>
+          </Guilds>
+          <Idols>
+            <IdolInventory>
+            </IdolInventory>
+          </Idols>
+          <Interactives>
+            <Skills>
+              <SkillHarvest>
+                <!-- 1 étoile / semaine: 604800s / 20% = 30240 -->
+
+                <!-- ============================================ -->
+                <!-- NOUVELLE FORMULE DE RESPAWN PAR RESSOURCE    -->
+                <!-- ============================================ -->
+
+                <!-- Mode compatibilité: true = ancien comportement (temps global) -->
+
+                <!-- Paramètres de la formule: Base + PerLevel * (LevelMin ^ Exponent) * JobMultiplier -->
+                <!-- Minimum absolu = 5 minutes, maximum = 60 minutes -->
+
+                <!-- Multiplicateurs par métier -->
+              </SkillHarvest>
+            </Skills>
+          </Interactives>
+          <Items>
+            <BidHouse>
+              <BidHouseManager>
+              </BidHouseManager>
+            </BidHouse>
+            <Player>
+              <Bank>
+              </Bank>
+              <Inventory>
+              </Inventory>
+            </Player>
+          </Items>
+          <Maps>
+            <Area>
+              <!--Editable as Running : False-->
+              <Variable name="DefaultUpdateDelay" serialized="false">50</Variable>
+            </Area>
+            <Map>
+              <!--Editable as Running : True-->
+              <Variable name="AutoMoveActorMaxInverval" serialized="false">40</Variable>
+              <!--Editable as Running : True-->
+              <Variable name="AutoMoveActorMinInverval" serialized="false">20</Variable>
+              <!--Editable as Running : True-->
+              <Variable name="InteractiveUseAdditionalDelay" serialized="false">500</Variable>
+            </Map>
+            <Pathfinding>
+              <Pathfinder>
+                <!--Editable as Running : True-->
+                <Variable name="SearchLimit" serialized="false">500</Variable>
+                <!--Editable as Running : True-->
+                <Variable name="EstimateHeuristic" serialized="false">1</Variable>
+              </Pathfinder>
+            </Pathfinding>
+            <Placements>
+              <PlacementManager>
+                <!--Editable as Running : False-->
+                <Variable name="PatternsDir" serialized="false">./patterns</Variable>
+                <!--Editable as Running : False-->
+                <Variable name="SearchDeep" serialized="false">5</Variable>
+                <!--Editable as Running : False-->
+                <Variable name="SortByComplexity" serialized="false">True</Variable>
+              </PlacementManager>
+            </Placements>
+            <Spawns>
+              <DungeonSpawningPool>
+                <!--Editable as Running : True-->
+                <Variable name="DungeonSpawnsInterval" serialized="false">30</Variable>
+              </DungeonSpawningPool>
+              <StaticSpawningPool>
+                <!--Editable as Running : True-->
+                <Variable name="StaticSpawnsInterval" serialized="false">3</Variable>
+              </StaticSpawningPool>
+            </Spawns>
+          </Maps>
+          <Misc>
+            <AutoAnnounceManager>
+              <!--Editable as Running : False-->
+              <Variable name="Enabled" serialized="false">False</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="AnnouncesDelaySeconds" serialized="false">300</Variable>
+            </AutoAnnounceManager>
+          </Misc>
+          <Social>
+            <ChatHistory>
+              <!--Editable as Running : False-->
+              <Variable name="MaxChatEntries" serialized="false">50</Variable>
+            </ChatHistory>
+            <ChatManager>
+              <!--Editable as Running : False-->
+              <Variable name="CommandPrefix" serialized="false">.</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="AdministratorChatMinAccess" serialized="true">
+                <RoleEnum>Moderator</RoleEnum>
+              </Variable>
+              <!--Editable as Running : False-->
+              <Variable name="AntiFloodTimeBetweenTwoMessages" serialized="false">500</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="AntiFloodTimeBetweenTwoGlobalMessages" serialized="false">30</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="AntiFloodAllowedMessages" serialized="false">8</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="AntiFloodAllowedMessagesResetTime" serialized="false">10</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="AntiFloodMuteTime" serialized="false">5</Variable>
+            </ChatManager>
+            <FriendsBook>
+            </FriendsBook>
+          </Social>
+        </Game>
+        <Handlers>
+          <Characters>
+            <CharacterHandler>
+              <!--Editable as Running : False-->
+              <Variable name="EnableNameSuggestion" serialized="false">True</Variable>
+              <!--Editable as Running : False-->
+              <Variable name="MaxDayCharacterDeletion" serialized="false">5</Variable>
+            </CharacterHandler>
+          </Characters>
+        </Handlers>
+      </WorldServer>
+    </Server>
+  </Stump>
+</Configuration>

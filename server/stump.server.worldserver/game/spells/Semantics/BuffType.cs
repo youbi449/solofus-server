@@ -1,0 +1,34 @@
+namespace Stump.Server.WorldServer.Game.Spells.Semantics
+{
+    public enum BuffType
+    {
+        ActionPoints,
+        MovementPoints,
+        Range,
+        Damage,
+        DamagePercent,
+        CriticalHit,
+        CriticalDamage,
+        Resistance,
+        Shield,
+        Vitality,
+        Strength,
+        Agility,
+        Intelligence,
+        Chance,
+        Wisdom,
+        HealBonus,
+        Prospecting,
+        Initiative,
+        Lock,
+        Dodge,
+        PushDamage,
+        ReflectDamage,
+        SummonLimit,
+        PhysicalDamage,
+        MagicalDamage,
+        GlobalDamageReduction,
+        SpellReflection,
+        Invisibility
+    }
+}
